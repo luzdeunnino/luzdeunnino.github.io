@@ -19,7 +19,6 @@ header .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:min
 @media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
 header h1{font-size:clamp(32px,5.5vw,52px);font-weight:700}
 header p{margin:12px 0 0;font-size:17px;max-width:52ch}
-header .cupos{display:inline-block;background:#fff;color:var(--pinkd);font-weight:800;padding:6px 14px;border-radius:99px;margin-top:16px}
 .when .warn{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800}
 .notice{background:#fff4d6;color:#5a3a00;border:2px solid var(--sun);border-radius:16px;padding:14px 16px;margin-bottom:18px;font-weight:700}
 @media(prefers-color-scheme:dark){.notice{background:#3a2a0d;color:#ffe3a3}}
@@ -71,7 +70,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
     <h1>Luz de un Niño</h1>
     <p class="sub">Regalos navideños para niños de 1 a 12 años</p>
     <p>Inscribe a tu niño o niña, recibe su ticket con código y preséntalo el día de la entrega junto con su documento de identidad.</p>
-    <p class="cupos" id="cupos">Cupos limitados: 100 niños</p>
   </div>
   <div class="when">
     <b>Sábado 12 de diciembre</b>
@@ -169,7 +167,7 @@ $('form').addEventListener('submit',async e=>{
     const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
     const j=await r.json();
     if(!j.ok)return msg(j.error||'No se pudo inscribir.',true);
-    show(j);cupos();msg(j.repetido?'Este niño ya estaba inscrito. Aquí está su ticket.':'¡Listo! Descarga o toma foto de tu ticket.');
+    show(j);msg(j.repetido?'Este niño ya estaba inscrito. Aquí está su ticket.':'¡Listo! Descarga o toma foto de tu ticket.');
   }catch(err){msg('No hay conexión. Revisa tu internet e intenta de nuevo.',true)}
   finally{$('send').disabled=false}
 });
@@ -184,15 +182,13 @@ function show(t){
   $('ticket').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-async function cupos(){
+async function estado(){
   if(SCRIPT_URL.startsWith('PEGA'))return;
-  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());if(!j.ok||!j.cupo)return;
-    const q=Math.max(0,j.cupo-j.inscritos);
-    if(q===0){$('cupos').textContent='Cupos agotados';$('send').disabled=true;$('send').textContent='Cupos agotados';msg('Lo sentimos, ya se completaron los '+j.cupo+' cupos.',true)}
-    else $('cupos').textContent='Quedan '+q+' de '+j.cupo+' cupos';
+  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());
+    if(j.ok&&j.abierto===false){$('send').disabled=true;$('send').textContent='Inscripciones cerradas';msg('Lo sentimos, las inscripciones ya están cerradas.',true)}
   }catch(e){}
 }
-cupos();
+estado();
 $('another').addEventListener('click',()=>{$('form').reset();$('ageHint').textContent='Debe tener entre 1 y 12 años.';$('ageHint').style.color='';msg('');window.scrollTo({top:0,behavior:'smooth'});$('kName').focus()});
 
 /* descargar ticket como imagen */
