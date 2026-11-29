@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luz de un Niño · Santa Elena</title>
-<meta name="description" content="Luz de un Niño: inscribe a tu niño o niña (1 a 12 años) para recibir su regalo navideño el sábado 12 de diciembre en la Casa Comunal Buenos Aires, Santa Elena.">
+<meta name="description" content="Luz de un Niño: inscribe a tu niño o niña (1 a 12 años) para recibir su regalo navideño el sábado 12 de diciembre en la Casa Comunal del Recinto Buenos Aires, Santa Elena.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -74,7 +74,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
   <div class="when">
     <b>Sábado 12 de diciembre</b>
     <div>10:00 a.&nbsp;m.</div>
-    <div>Casa Comunal Buenos Aires, Santa Elena</div>
+    <div>Casa Comunal del Recinto Buenos Aires, Santa Elena</div>
     <div class="warn">Entrega solo presencial. Solo niños registrados.</div>
   </div>
 </div></header>
@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
         <div class="kid" id="tKid">Tu ticket aparecerá aquí</div>
         <div class="meta" id="tMeta">&nbsp;</div>
         <div class="meta" id="tGuard">&nbsp;</div>
-        <div class="meta" style="color:var(--sun);font-weight:800">Sáb. 12 de diciembre · 10:00 a.&nbsp;m.<br>Casa Comunal Buenos Aires, Santa Elena</div>
+        <div class="meta" style="color:var(--sun);font-weight:800">Sáb. 12 de diciembre · 10:00 a.&nbsp;m.<br>Casa Comunal del Recinto Buenos Aires, Santa Elena</div>
         <div class="meta" style="font-weight:700">Entrega presencial · solo niños registrados</div>
       </div>
       <div class="stub"><div class="qr" id="qr"></div><span>PRESENTAR AL RETIRAR</span></div>
@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
   </div>
 </div>
 </main>
-<footer>Luz de un Niño · Entrega de regalos navideños · Casa Comunal Buenos Aires, Santa Elena, Ecuador</footer>
+<footer>Luz de un Niño · Entrega de regalos navideños · Casa Comunal del Recinto Buenos Aires, Santa Elena, Ecuador</footer>
 
 <script>
 {
@@ -194,7 +194,7 @@ $('another').addEventListener('click',()=>{$('form').reset();$('ageHint').textCo
 /* descargar ticket como imagen */
 $('dl').addEventListener('click',()=>{
   if(!current)return;
-  const W=900,H=460,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const W=900,H=490,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
   x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
   rr(20,20,W-40,H-40,32);x.fillStyle='#4a1338';x.fill();
@@ -208,7 +208,7 @@ $('dl').addEventListener('click',()=>{
   x.fillText(name,56,200);
   x.font='600 24px Nunito, sans-serif';x.fillText($('tMeta').textContent,56,240);
   let g='Representante: '+current.gName;while(x.measureText(g).width>560&&g.length>3)g=g.slice(0,-2);x.fillText(g,56,276);
-  x.fillStyle='#ffc93c';x.font='800 24px Nunito, sans-serif';x.fillText('Sáb. 12 de diciembre · 10:00 a. m.',56,330);x.fillText('Casa Comunal Buenos Aires, Santa Elena',56,362);x.fillStyle='#ffffff';x.font='700 20px Nunito, sans-serif';x.fillText('Entrega presencial · solo niños registrados',56,400);
+  x.fillStyle='#ffc93c';x.font='800 24px Nunito, sans-serif';x.fillText('Sáb. 12 de diciembre · 10:00 a. m.',56,330);x.fillText('Casa Comunal del Recinto Buenos Aires',56,362);x.fillText('Santa Elena',56,394);x.fillStyle='#ffffff';x.font='700 20px Nunito, sans-serif';x.fillText('Entrega presencial · solo niños registrados',56,432);
   x.fillStyle='#ffffff';rr(W-225,95,170,170,16);x.fill();
   const qi=$('qr').querySelector('canvas')||$('qr').querySelector('img');if(qi)x.drawImage(qi,W-215,105,150,150);
   x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText('PRESENTAR AL RETIRAR',W-140,320);
