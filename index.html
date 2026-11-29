@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
     <b>Sábado 12 de diciembre</b>
     <div>10:00 a.&nbsp;m.</div>
     <div>Casa Comunal Buenos Aires, Santa Elena</div>
-    <div class="warn">Entrega solo presencial. No se guardan regalos.</div>
+    <div class="warn">Entrega solo presencial. Solo niños registrados.</div>
   </div>
 </div></header>
 
@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
       <label>Parentesco
         <select id="rel"><option>Madre</option><option>Padre</option><option>Abuelo/a</option><option>Representante legal</option><option>Otro familiar</option></select></label>
       <input class="trap" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check"><input type="checkbox" id="ok"> <span>Entiendo que la entrega es presencial y que el regalo no se guarda si no asisto. Acepto que estos datos se usen solo para organizar la entrega. <span class="req">*</span></span></label>
+      <label class="check"><input type="checkbox" id="ok"> <span>Entiendo que la entrega es presencial y que solo se entregarán regalos a los niños registrados. Acepto que estos datos se usen solo para organizar la entrega. <span class="req">*</span></span></label>
     </fieldset>
     <button class="btn" id="send" type="submit">Inscribir y obtener ticket</button>
     <div class="msg" id="msg" role="status"></div>
@@ -116,7 +116,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
         <div class="meta" id="tMeta">&nbsp;</div>
         <div class="meta" id="tGuard">&nbsp;</div>
         <div class="meta" style="color:var(--sun);font-weight:800">Sáb. 12 de diciembre · 10:00 a.&nbsp;m.<br>Casa Comunal Buenos Aires, Santa Elena</div>
-        <div class="meta" style="font-weight:700">Entrega presencial · el regalo no se guarda</div>
+        <div class="meta" style="font-weight:700">Entrega presencial · solo niños registrados</div>
       </div>
       <div class="stub"><div class="qr" id="qr"></div><span>PRESENTAR AL RETIRAR</span></div>
     </div>
@@ -131,7 +131,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
         <li>La <b>cédula o partida de nacimiento</b> del niño o niña.</li>
         <li>El niño o niña, si es posible.</li>
       </ul>
-      <p class="hint">La entrega es solo presencial ese día y a esa hora. Los regalos no se guardan ni se entregan después. Un regalo por niño; los datos se verifican en persona.</p>
+      <p class="hint">La entrega es solo presencial ese día y a esa hora. Solo se entregarán regalos a los niños registrados. Un regalo por niño; los datos se verifican en persona.</p>
     </div>
   </div>
 </div>
@@ -208,7 +208,7 @@ $('dl').addEventListener('click',()=>{
   x.fillText(name,56,200);
   x.font='600 24px Nunito, sans-serif';x.fillText($('tMeta').textContent,56,240);
   let g='Representante: '+current.gName;while(x.measureText(g).width>560&&g.length>3)g=g.slice(0,-2);x.fillText(g,56,276);
-  x.fillStyle='#ffc93c';x.font='800 24px Nunito, sans-serif';x.fillText('Sáb. 12 de diciembre · 10:00 a. m.',56,330);x.fillText('Casa Comunal Buenos Aires, Santa Elena',56,362);x.fillStyle='#ffffff';x.font='700 20px Nunito, sans-serif';x.fillText('Entrega presencial · el regalo no se guarda',56,400);
+  x.fillStyle='#ffc93c';x.font='800 24px Nunito, sans-serif';x.fillText('Sáb. 12 de diciembre · 10:00 a. m.',56,330);x.fillText('Casa Comunal Buenos Aires, Santa Elena',56,362);x.fillStyle='#ffffff';x.font='700 20px Nunito, sans-serif';x.fillText('Entrega presencial · solo niños registrados',56,400);
   x.fillStyle='#ffffff';rr(W-225,95,170,170,16);x.fill();
   const qi=$('qr').querySelector('canvas')||$('qr').querySelector('img');if(qi)x.drawImage(qi,W-215,105,150,150);
   x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText('PRESENTAR AL RETIRAR',W-140,320);
