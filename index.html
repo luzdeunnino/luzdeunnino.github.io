@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luz de un Niño · Santa Elena</title>
-<meta name="description" content="Luz de un Niño: inscribe a tu niño o niña (0 a 12 años) para recibir su regalo navideño el sábado 12 de diciembre en la Casa Comunal Buenos Aires, Santa Elena.">
+<meta name="description" content="Luz de un Niño: inscribe a tu niño o niña (1 a 12 años) para recibir su regalo navideño el sábado 12 de diciembre en la Casa Comunal Buenos Aires, Santa Elena.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -69,7 +69,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
 <header><div class="in">
   <div>
     <h1>Luz de un Niño</h1>
-    <p class="sub">Regalos navideños para niños de 0 a 12 años</p>
+    <p class="sub">Regalos navideños para niños de 1 a 12 años</p>
     <p>Inscribe a tu niño o niña, recibe su ticket con código y preséntalo el día de la entrega junto con su documento de identidad.</p>
     <p class="cupos" id="cupos">Cupos limitados: 100 niños</p>
   </div>
@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
       <legend>Datos del niño o niña</legend>
       <div class="row">
         <label>Nombre completo <span class="req">*</span><input id="kName" autocomplete="off" required></label>
-        <label>Fecha de nacimiento <span class="req">*</span><input id="birth" type="date" required><div class="hint" id="ageHint">Debe tener 12 años o menos.</div></label>
+        <label>Fecha de nacimiento <span class="req">*</span><input id="birth" type="date" required><div class="hint" id="ageHint">Debe tener entre 1 y 12 años.</div></label>
       </div>
       <label>Género (para elegir el regalo)
         <select id="gender"><option value="">Prefiero no decir</option><option>Niña</option><option>Niño</option></select></label>
@@ -150,8 +150,8 @@ let current=null;
 const ageOf=b=>{if(!b)return null;const d=new Date(b+'T12:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a};
 $('birth').max=new Date().toISOString().slice(0,10);
 $('birth').addEventListener('input',()=>{const a=ageOf($('birth').value),h=$('ageHint');
-  if(a==null){h.textContent='Debe tener 12 años o menos.';h.style.color=''}
-  else if(a<0||a>12){h.textContent='Tiene '+a+' años: solo se inscriben niños de 0 a 12 años.';h.style.color='var(--pinkd)'}
+  if(a==null){h.textContent='Debe tener entre 1 y 12 años.';h.style.color=''}
+  else if(a<1||a>12){h.textContent=(a<1?'Aún no cumple 1 año':'Tiene '+a+' años')+': solo se inscriben niños de 1 a 12 años.';h.style.color='var(--pinkd)'}
   else{h.textContent='Edad: '+a+(a===1?' año':' años');h.style.color='var(--ok)'}});
 const msg=(t,err)=>{$('msg').textContent=t;$('msg').className='msg'+(t?(err?' err':' ok'):'')};
 
@@ -160,7 +160,7 @@ $('form').addEventListener('submit',async e=>{
   const data={kName:$('kName').value.trim(),birth:$('birth').value,gender:$('gender').value,gName:$('gName').value.trim(),phone:$('phone').value.trim(),rel:$('rel').value,web:$('web').value};
   const a=ageOf(data.birth);
   if(!data.kName||!data.birth||!data.gName||!data.phone)return msg('Completa los campos marcados con *.',true);
-  if(a==null||a<0||a>12)return msg('Solo pueden inscribirse niños de 0 a 12 años.',true);
+  if(a==null||a<1||a>12)return msg('Solo pueden inscribirse niños de 1 a 12 años.',true);
   if(data.phone.replace(/\D/g,'').length<7)return msg('Revisa el número de teléfono.',true);
   if(!$('ok').checked)return msg('Debes marcar la casilla de aceptación para continuar.',true);
   if(SCRIPT_URL.startsWith('PEGA'))return msg('La inscripción aún no está conectada. Inténtalo más tarde.',true);
@@ -193,7 +193,7 @@ async function cupos(){
   }catch(e){}
 }
 cupos();
-$('another').addEventListener('click',()=>{$('form').reset();$('ageHint').textContent='Debe tener 12 años o menos.';$('ageHint').style.color='';msg('');window.scrollTo({top:0,behavior:'smooth'});$('kName').focus()});
+$('another').addEventListener('click',()=>{$('form').reset();$('ageHint').textContent='Debe tener entre 1 y 12 años.';$('ageHint').style.color='';msg('');window.scrollTo({top:0,behavior:'smooth'});$('kName').focus()});
 
 /* descargar ticket como imagen */
 $('dl').addEventListener('click',()=>{
