@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz de un Niño · Santa Elena</title>
+<meta name="description" content="Luz de un Niño: inscribe a tu niño o niña (0 a 12 años) para recibir su regalo navideño el sábado 12 de diciembre en la Casa Comunal Buenos Aires, Santa Elena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#fff7fa;--card:#fff;--ink:#2b0d22;--mute:#7a5a6c;--pink:#e8336f;--pinkd:#c21f58;--plum:#4a1338;--sun:#ffc93c;--line:#f1d4df;--ok:#11804a}
+@media(prefers-color-scheme:dark){:root{--bg:#1b0f17;--card:#271621;--ink:#fbe9f1;--mute:#c9a9ba;--pinkd:#ff6b98;--plum:#3a1230;--line:#3d2433;--ok:#5fd69a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+header{background:var(--pink);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(32px,5.5vw,52px);font-weight:700}
+header p{margin:12px 0 0;font-size:17px;max-width:52ch}
+header .cupos{display:inline-block;background:#fff;color:var(--pinkd);font-weight:800;padding:6px 14px;border-radius:99px;margin-top:16px}
+.when .warn{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800}
+.notice{background:#fff4d6;color:#5a3a00;border:2px solid var(--sun);border-radius:16px;padding:14px 16px;margin-bottom:18px;font-weight:700}
+@media(prefers-color-scheme:dark){.notice{background:#3a2a0d;color:#ffe3a3}}
+header .sub{font:600 clamp(20px,2.6vw,26px) Fredoka,sans-serif;margin-top:8px;color:#fff}
+.when{background:var(--plum);border-radius:20px;padding:20px 22px}
+.when b{display:block;font:700 26px Fredoka,sans-serif;color:var(--sun)}
+.when div{margin-top:6px;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+legend{font:600 20px Fredoka,sans-serif;margin-bottom:10px;color:var(--pinkd)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.req{color:var(--pinkd)}
+input,select{display:block;width:100%;margin-top:4px;font:16px Nunito,sans-serif;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}.check input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none}
+.hint{font-size:13px;color:var(--mute);font-weight:600;margin-top:4px}
+.trap{position:absolute;left:-9999px}
+.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:14px;padding:13px 22px;min-height:44px;cursor:pointer;background:var(--pink);color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:transparent;color:var(--pinkd);border:1.5px solid var(--pink)}
+.msg{margin-top:12px;font-weight:700;min-height:1.5em}.msg.err{color:var(--pinkd)}.msg.ok{color:var(--ok)}
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px;background:var(--plum);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(120,10,60,.55)}
+.ticket .main{padding:22px 20px;border-right:3px dashed rgba(255,255,255,.35);position:relative}
+.ticket .main::before,.ticket .main::after{content:"";position:absolute;right:-14px;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+.ticket .main::before{top:-13px}.ticket .main::after{bottom:-13px}
+.ticket small{font-weight:700;opacity:.8}
+.ticket h3{font-size:30px;margin:6px 0 4px;color:var(--sun)}
+.ticket .kid{font-size:20px;font-weight:800;overflow-wrap:anywhere}
+.ticket .meta{font-size:14px;opacity:.9;margin-top:6px}
+.ticket .stub{display:grid;place-items:center;padding:14px;background:var(--pink);text-align:center}
+.qr{background:#fff;padding:6px;border-radius:10px;width:108px;height:108px}
+.qr img,.qr canvas{width:96px!important;height:96px!important}
+.stub span{font:700 12px Fredoka,sans-serif;margin-top:8px}
+@media(max-width:420px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .main{border-right:0;border-bottom:3px dashed rgba(255,255,255,.35)}.ticket .main::before,.ticket .main::after{display:none}}
+.ticket.empty{opacity:.55}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reqs{margin-top:22px}.reqs li{margin:6px 0}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.ticket.new{animation:pop .45s ease-out}@keyframes pop{from{transform:translateY(8px) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div>
+    <h1>Luz de un Niño</h1>
+    <p class="sub">Regalos navideños para niños de 0 a 12 años</p>
+    <p>Inscribe a tu niño o niña, recibe su ticket con código y preséntalo el día de la entrega junto con su documento de identidad.</p>
+    <p class="cupos" id="cupos">Cupos limitados: 100 niños</p>
+  </div>
+  <div class="when">
+    <b>Sábado 12 de diciembre</b>
+    <div>10:00 a.&nbsp;m.</div>
+    <div>Casa Comunal Buenos Aires, Santa Elena</div>
+    <div class="warn">Entrega solo presencial. No se guardan regalos.</div>
+  </div>
+</div></header>
+
+<main>
+<div class="grid">
+  <form class="card" id="form" novalidate>
+    <div class="notice">La entrega es <b>presencial</b> el sábado 12 de diciembre a las 10:00 a.&nbsp;m. Si no asistes ese día, <b>el regalo no se guarda</b> y se entrega a otro niño.</div>
+    <fieldset>
+      <legend>Datos del niño o niña</legend>
+      <div class="row">
+        <label>Nombre completo <span class="req">*</span><input id="kName" autocomplete="off" required></label>
+        <label>Fecha de nacimiento <span class="req">*</span><input id="birth" type="date" required><div class="hint" id="ageHint">Debe tener 12 años o menos.</div></label>
+      </div>
+      <label>Género (para elegir el regalo)
+        <select id="gender"><option value="">Prefiero no decir</option><option>Niña</option><option>Niño</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Padre, madre o representante</legend>
+      <div class="row">
+        <label>Nombre completo <span class="req">*</span><input id="gName" autocomplete="name" required></label>
+        <label>Teléfono / WhatsApp <span class="req">*</span><input id="phone" type="tel" inputmode="tel" placeholder="09XXXXXXXX" autocomplete="tel" required></label>
+      </div>
+      <label>Parentesco
+        <select id="rel"><option>Madre</option><option>Padre</option><option>Abuelo/a</option><option>Representante legal</option><option>Otro familiar</option></select></label>
+      <input class="trap" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" id="ok"> <span>Entiendo que la entrega es presencial y que el regalo no se guarda si no asisto. Acepto que estos datos se usen solo para organizar la entrega. <span class="req">*</span></span></label>
+    </fieldset>
+    <button class="btn" id="send" type="submit">Inscribir y obtener ticket</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <div>
+    <div class="ticket empty" id="ticket">
+      <div class="main">
+        <small>Luz de un Niño · Santa Elena</small>
+        <h3 id="tCode">SE-······</h3>
+        <div class="kid" id="tKid">Tu ticket aparecerá aquí</div>
+        <div class="meta" id="tMeta">&nbsp;</div>
+        <div class="meta" id="tGuard">&nbsp;</div>
+        <div class="meta" style="color:var(--sun);font-weight:800">Sáb. 12 de diciembre · 10:00 a.&nbsp;m.<br>Casa Comunal Buenos Aires, Santa Elena</div>
+        <div class="meta" style="font-weight:700">Entrega presencial · el regalo no se guarda</div>
+      </div>
+      <div class="stub"><div class="qr" id="qr"></div><span>PRESENTAR AL RETIRAR</span></div>
+    </div>
+    <div class="tools" id="after" hidden>
+      <button class="btn" id="dl" type="button">Descargar ticket</button>
+      <button class="btn ghost" id="another" type="button">Inscribir otro niño</button>
+    </div>
+    <div class="card reqs">
+      <h2 style="font-size:22px">El día de la entrega trae</h2>
+      <ul>
+        <li>El <b>ticket</b> (en el celular o impreso) con su código.</li>
+        <li>La <b>cédula o partida de nacimiento</b> del niño o niña.</li>
+        <li>El niño o niña, si es posible.</li>
+      </ul>
+      <p class="hint">La entrega es solo presencial ese día y a esa hora. Los regalos no se guardan ni se entregan después. Un regalo por niño; los datos se verifican en persona.</p>
+    </div>
+  </div>
+</div>
+</main>
+<footer>Luz de un Niño · Entrega de regalos navideños · Casa Comunal Buenos Aires, Santa Elena, Ecuador</footer>
+
+<script>
+{
+/* ⇩⇩ PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT ⇩⇩ */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwjpDcB4BXUvgOU9LDliZxDwswIQOu87WPeOUMlpPi97ZV_pHl12wyCPw0qJfQMvYj8YA/exec';
+
+const $=id=>document.getElementById(id);
+let current=null;
+const ageOf=b=>{if(!b)return null;const d=new Date(b+'T12:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a};
+$('birth').max=new Date().toISOString().slice(0,10);
+$('birth').addEventListener('input',()=>{const a=ageOf($('birth').value),h=$('ageHint');
+  if(a==null){h.textContent='Debe tener 12 años o menos.';h.style.color=''}
+  else if(a<0||a>12){h.textContent='Tiene '+a+' años: solo se inscriben niños de 0 a 12 años.';h.style.color='var(--pinkd)'}
+  else{h.textContent='Edad: '+a+(a===1?' año':' años');h.style.color='var(--ok)'}});
+const msg=(t,err)=>{$('msg').textContent=t;$('msg').className='msg'+(t?(err?' err':' ok'):'')};
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data={kName:$('kName').value.trim(),birth:$('birth').value,gender:$('gender').value,gName:$('gName').value.trim(),phone:$('phone').value.trim(),rel:$('rel').value,web:$('web').value};
+  const a=ageOf(data.birth);
+  if(!data.kName||!data.birth||!data.gName||!data.phone)return msg('Completa los campos marcados con *.',true);
+  if(a==null||a<0||a>12)return msg('Solo pueden inscribirse niños de 0 a 12 años.',true);
+  if(data.phone.replace(/\D/g,'').length<7)return msg('Revisa el número de teléfono.',true);
+  if(!$('ok').checked)return msg('Debes marcar la casilla de aceptación para continuar.',true);
+  if(SCRIPT_URL.startsWith('PEGA'))return msg('La inscripción aún no está conectada. Inténtalo más tarde.',true);
+  $('send').disabled=true;msg('Inscribiendo…');
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!j.ok)return msg(j.error||'No se pudo inscribir.',true);
+    show(j);cupos();msg(j.repetido?'Este niño ya estaba inscrito. Aquí está su ticket.':'¡Listo! Descarga o toma foto de tu ticket.');
+  }catch(err){msg('No hay conexión. Revisa tu internet e intenta de nuevo.',true)}
+  finally{$('send').disabled=false}
+});
+
+function show(t){
+  current=t;
+  $('tCode').textContent=t.code;$('tKid').textContent=t.kName;
+  $('tMeta').textContent=t.age+(t.age===1?' año':' años')+' · '+t.group;
+  $('tGuard').textContent='Representante: '+t.gName;
+  const q=$('qr');q.innerHTML='';try{new QRCode(q,{text:t.code,width:96,height:96,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+  $('ticket').classList.remove('empty');$('ticket').classList.add('new');$('after').hidden=false;
+  $('ticket').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function cupos(){
+  if(SCRIPT_URL.startsWith('PEGA'))return;
+  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());if(!j.ok||!j.cupo)return;
+    const q=Math.max(0,j.cupo-j.inscritos);
+    if(q===0){$('cupos').textContent='Cupos agotados';$('send').disabled=true;$('send').textContent='Cupos agotados';msg('Lo sentimos, ya se completaron los '+j.cupo+' cupos.',true)}
+    else $('cupos').textContent='Quedan '+q+' de '+j.cupo+' cupos';
+  }catch(e){}
+}
+cupos();
+$('another').addEventListener('click',()=>{$('form').reset();$('ageHint').textContent='Debe tener 12 años o menos.';$('ageHint').style.color='';msg('');window.scrollTo({top:0,behavior:'smooth'});$('kName').focus()});
+
+/* descargar ticket como imagen */
+$('dl').addEventListener('click',()=>{
+  if(!current)return;
+  const W=900,H=460,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  rr(20,20,W-40,H-40,32);x.fillStyle='#4a1338';x.fill();
+  x.save();rr(20,20,W-40,H-40,32);x.clip();x.fillStyle='#e8336f';x.fillRect(W-260,20,240,H-40);x.restore();
+  x.setLineDash([12,10]);x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=4;x.beginPath();x.moveTo(W-260,40);x.lineTo(W-260,H-40);x.stroke();x.setLineDash([]);
+  x.fillStyle='#ffffff';[[W-260,20],[W-260,H-20]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,18,0,7);x.fill()});
+  x.fillStyle='rgba(255,255,255,.8)';x.font='700 22px Nunito, sans-serif';x.fillText('Luz de un Niño · Santa Elena',56,78);
+  x.fillStyle='#ffc93c';x.font='700 58px Fredoka, sans-serif';x.fillText(current.code,56,146);
+  x.fillStyle='#ffffff';x.font='800 34px Nunito, sans-serif';
+  let name=current.kName;while(x.measureText(name).width>560&&name.length>3)name=name.slice(0,-2);if(name!==current.kName)name+='…';
+  x.fillText(name,56,200);
+  x.font='600 24px Nunito, sans-serif';x.fillText($('tMeta').textContent,56,240);
+  let g='Representante: '+current.gName;while(x.measureText(g).width>560&&g.length>3)g=g.slice(0,-2);x.fillText(g,56,276);
+  x.fillStyle='#ffc93c';x.font='800 24px Nunito, sans-serif';x.fillText('Sáb. 12 de diciembre · 10:00 a. m.',56,330);x.fillText('Casa Comunal Buenos Aires, Santa Elena',56,362);x.fillStyle='#ffffff';x.font='700 20px Nunito, sans-serif';x.fillText('Entrega presencial · el regalo no se guarda',56,400);
+  x.fillStyle='#ffffff';rr(W-225,95,170,170,16);x.fill();
+  const qi=$('qr').querySelector('canvas')||$('qr').querySelector('img');if(qi)x.drawImage(qi,W-215,105,150,150);
+  x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText('PRESENTAR AL RETIRAR',W-140,320);
+  const a=document.createElement('a');a.download='ticket-'+current.code+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+});
+}
+</script>
+</body>
+</html>
